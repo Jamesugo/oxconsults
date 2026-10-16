@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { services } from "@/data/services";
-import { Calendar, CheckCircle2, Building, User, Mail, MessageSquare } from "lucide-react";
+import { ConsultationServiceDropdown } from "@/components/booking/ConsultationServiceDropdown";
+import { Calendar, CheckCircle2, Building, User, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function BookingPage() {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [stepError, setStepError] = useState("");
 
   const [formData, setFormData] = useState({
     service_id: "",
@@ -32,6 +32,15 @@ export default function BookingPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (step === 1) {
+      if (!formData.service_id) {
+        setStepError("Please select a practice area to continue.");
+        return;
+      }
+      setStepError("");
+      setStep(2);
+      return;
+    }
     if (step < 3) {
       setStep(step + 1);
     } else {
@@ -92,9 +101,9 @@ export default function BookingPage() {
                 </Button>
               </Card>
             ) : (
-              <Card className="border-border shadow-xl card-elevated overflow-hidden">
+              <Card className="border-border shadow-xl card-elevated">
                 {/* Progress Bar */}
-                <div className="w-full h-1 bg-secondary">
+                <div className="w-full h-1 bg-secondary overflow-hidden rounded-t-[calc(var(--radius)-1px)]">
                   <div 
                     className="h-full bg-emerald transition-all duration-500 ease-out"
                     style={{ width: `${(step / 3) * 100}%` }}
@@ -117,18 +126,29 @@ export default function BookingPage() {
                     {step === 1 && (
                       <div className="space-y-6 animate-fade-in-up">
                         <div className="space-y-3">
-                          <Label htmlFor="service">Primary Area of Interest</Label>
-                          <Select required onValueChange={(v: string | null) => v && setFormData({...formData, service_id: v})}>
-                            <SelectTrigger id="service" className="h-14 text-base">
-                              <SelectValue placeholder="Select a practice area" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {services.map(s => (
-                                <SelectItem key={s.slug} value={s.slug}>{s.title}</SelectItem>
-                              ))}
-                              <SelectItem value="other">Other / Not Sure</SelectItem>
-                            </SelectContent>
-                          </Select>
+                          <div className="flex items-center justify-between">
+                            <Label htmlFor="service" className="text-sm font-semibold tracking-wide">
+                              Primary Area of Interest
+                            </Label>
+                            <span className="text-xs text-muted-foreground font-normal">
+                              Required
+                            </span>
+                          </div>
+                          
+                          <ConsultationServiceDropdown
+                            value={formData.service_id}
+                            onChange={(val) => {
+                              setFormData({ ...formData, service_id: val });
+                              if (stepError) setStepError("");
+                            }}
+                            hasError={Boolean(stepError)}
+                          />
+
+                          {stepError && (
+                            <p className="text-xs text-destructive font-medium flex items-center gap-1.5 animate-in fade-in-50">
+                              <span>•</span> {stepError}
+                            </p>
+                          )}
                         </div>
 
                         <div className="space-y-3">

@@ -8,6 +8,7 @@ import { CTAButton } from "@/components/shared/CTAButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, AlertTriangle, UserCircle } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -181,11 +182,21 @@ export default async function IndustryDetailPage({ params }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedTeam.map((member, i) => (
                 <ScrollReveal key={member.slug} delay={i * 0.1}>
-                  <Card className="h-full border-border card-elevated">
-                    <div className="w-full aspect-square bg-secondary flex items-center justify-center">
-                      <span className="text-muted-foreground font-serif italic">
-                        {member.name} Photo
-                      </span>
+                  <Card className="h-full border-border card-elevated overflow-hidden group">
+                    <div className="w-full aspect-square bg-secondary relative overflow-hidden">
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-serif italic">
+                          {member.name} Photo
+                        </div>
+                      )}
                     </div>
                     <CardContent className="p-6">
                       <h3 className="font-serif text-xl font-semibold mb-1">
