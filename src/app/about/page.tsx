@@ -1,14 +1,10 @@
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { teamMembers } from "@/data/team";
-import { Card, CardContent } from "@/components/ui/card";
-import { UserCircle } from "lucide-react";
-import Image from "next/image";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us | Ox Consults",
-  description: "Learn about our founding story, mission, and leadership team.",
+  description: "Learn about our founding story, mission, and core values.",
 };
 
 export default function AboutPage() {
@@ -74,55 +70,6 @@ export default function AboutPage() {
                   <h3 className="font-serif text-2xl font-bold mb-4 text-gold">{value.title}</h3>
                   <p className="text-slate-300 leading-relaxed">{value.desc}</p>
                 </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Leadership Team */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <SectionHeader 
-            title="Leadership Team" 
-            subtitle="A diverse team of seasoned experts dedicated to your success."
-            label="Our People"
-            className="mb-16"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
-              <ScrollReveal key={member.slug} delay={index * 0.1}>
-                <Card className="h-full border-border overflow-hidden card-elevated group border-transparent bg-transparent shadow-none hover:bg-card">
-                  <div className="w-full aspect-square bg-secondary relative overflow-hidden rounded-t-xl">
-                    {member.image ? (
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-serif italic">
-                        {member.name} Photo
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                      <a href={member.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white hover:text-navy transition-colors">
-                        <UserCircle className="w-5 h-5" />
-                      </a>
-                    </div>
-                  </div>
-                  
-                  <CardContent className="p-6">
-                    <h3 className="font-serif text-2xl font-semibold mb-1">{member.name}</h3>
-                    <p className="text-emerald font-medium text-sm mb-4">{member.title}</p>
-                    <p className="text-muted-foreground text-sm line-clamp-4 leading-relaxed">
-                      {member.bio}
-                    </p>
-                  </CardContent>
-                </Card>
               </ScrollReveal>
             ))}
           </div>
