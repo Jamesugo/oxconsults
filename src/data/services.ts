@@ -2,6 +2,34 @@ import { Service } from '@/types';
 
 export const services: Service[] = [
   {
+    slug: 'enterprise-growth-solution',
+    title: 'Enterprise Growth Solution',
+    shortTitle: 'Enterprise growth solution',
+    description: 'supporting businesses at every stage of growth',
+    longDescription: 'We provide specialized advisory and execution support to help enterprises at every stage of growth overcome challenges, unlock new opportunities, and achieve sustainable expansion.',
+    icon: 'TrendingUp',
+    color: 'emerald',
+    methodology: [
+      { step: 1, title: 'Understand your growth stage', description: 'Assess where your business currently stands, examine market dynamics, and identify your immediate and long-term scaling priorities.' },
+      { step: 2, title: 'Design growth strategies', description: 'Formulate practical initiatives to acquire customers, scale operations, and enter new market segments effectively.' },
+      { step: 3, title: 'Execute and build capability', description: 'Work alongside leadership and frontline teams to put solutions into practice with measurable milestones.' },
+      { step: 4, title: 'Sustain enterprise momentum', description: 'Establish performance metrics, governance routines, and feedback loops to maintain ongoing growth and resilience.' },
+    ],
+    deliverables: [
+      'Comprehensive enterprise growth readiness audit',
+      'Stage-by-stage growth roadmap and strategic milestones',
+      'Operational scaling guidelines and capability frameworks',
+      'Leadership alignment playbooks and execution plans',
+      'Performance dashboards to monitor growth metrics',
+    ],
+    challenges: [
+      'Navigating the complexities of scaling across different growth phases',
+      'Plateaued sales or difficulty expanding into new customer segments',
+      'Operational systems struggling to keep up with business demand',
+      'Lack of clear strategic roadmap between leadership vision and daily execution',
+    ],
+  },
+  {
     slug: 'strategy-growth',
     title: 'Business Growth Planning',
     shortTitle: 'Growth Planning',

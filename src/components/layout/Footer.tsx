@@ -37,6 +37,7 @@ export function Footer() {
           <div>
             <h3 className="text-white font-serif font-semibold mb-6">Services</h3>
             <ul className="space-y-3 text-sm">
+              <li><Link href="/services/enterprise-growth-solution" className="hover:text-emerald transition-colors">Enterprise Growth Solution</Link></li>
               <li><Link href="/services/strategy-growth" className="hover:text-emerald transition-colors">Strategy & Growth</Link></li>
               <li><Link href="/services/operations-process" className="hover:text-emerald transition-colors">Operations & Process</Link></li>
               <li><Link href="/services/digital-transformation" className="hover:text-emerald transition-colors">Digital Transformation</Link></li>
@@ -63,11 +64,11 @@ export function Footer() {
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-emerald shrink-0" />
-                <span>12 Omachiani street Idaw-river layout,Enugu State, Nigeria</span>
+                <span></span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-emerald shrink-0" />
-                <a href="tel:+2348160990533" className="hover:text-white transition-colors">+234 8160990533</a>
+                <a href="tel:+2348160990533" className="hover:text-white transition-colors"></a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-emerald shrink-0" />
