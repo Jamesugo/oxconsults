@@ -56,6 +56,7 @@ export interface CaseStudy {
   testimonialRole?: string;
   featured: boolean;
   image: string;
+  date?: string;
 }
 
 export interface CaseStudyMetric {

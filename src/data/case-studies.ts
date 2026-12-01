@@ -3,7 +3,7 @@ import { CaseStudy } from '@/types';
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'enterprise-agentic-ai-workflow-redesign-nov-2026',
-    title: 'Turning AI Adoption into Measurable EBIT Through Workflow Redesign (Nov 2026)',
+    title: 'Turning AI Adoption into Measurable EBIT Through Workflow Redesign',
     client: 'Confidential — Pan-Regional Financial & Enterprise Services Group',
     industry: 'Technology & SaaS',
     industrySlug: 'technology-saas',
@@ -24,10 +24,11 @@ export const caseStudies: CaseStudy[] = [
     testimonialRole: 'Pan-Regional Enterprise Group',
     featured: true,
     image: '/images/insights/ai-consulting.jpg',
+    date: 'Nov 2026',
   },
   {
     slug: 'ai-infrastructure-economics-growth-strategy-oct-2026',
-    title: 'Recalibrating Cloud & AI Infrastructure Costs for Sustainable Growth (Oct 2026)',
+    title: 'Recalibrating Cloud & AI Infrastructure Costs for Sustainable Growth',
     client: 'Confidential — Multi-Market FinTech & Payments Provider',
     industry: 'Financial Services',
     industrySlug: 'financial-services',
@@ -45,10 +46,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     featured: true,
     image: '/images/case-studies/banking.jpg',
+    date: 'Oct 2026',
   },
   {
     slug: 'autonomous-supply-chain-erp-finance-sep-2026',
-    title: 'Building AI-Native Supply Chain Resilience and Embedded Liquidity (Sep 2026)',
+    title: 'Building AI-Native Supply Chain Resilience and Embedded Liquidity',
     client: 'Confidential — Regional Manufacturing & Distribution Network',
     industry: 'Manufacturing & Supply Chain',
     industrySlug: 'manufacturing-supply-chain',
@@ -66,10 +68,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     featured: true,
     image: '/images/insights/supply-chain.jpg',
+    date: 'Sep 2026',
   },
   {
     slug: 'consumer-value-growth-recalibration-aug-2026',
-    title: 'Realigning Retail Growth Strategy Around Shifting Consumer Trust (Aug 2026)',
+    title: 'Realigning Retail Growth Strategy Around Shifting Consumer Trust',
     client: 'Confidential — Omnichannel Consumer & Retail Group',
     industry: 'Retail & Consumer Goods',
     industrySlug: 'retail-consumer',
@@ -87,6 +90,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     featured: false,
     image: '/images/case-studies/retail.jpg',
+    date: 'Aug 2026',
   },
   {
     slug: 'global-bank-digital-transformation',

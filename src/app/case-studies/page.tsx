@@ -82,6 +82,12 @@ export default function CaseStudiesPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                       
+                      {study.date && (
+                        <span className="absolute top-3 right-3 z-20 bg-background/90 text-foreground backdrop-blur-sm text-[11px] font-medium px-2 py-0.5 rounded border border-border/60 shadow-sm">
+                          {study.date}
+                        </span>
+                      )}
+
                       <div className="absolute bottom-4 left-4 z-20 flex gap-2">
                         <Badge className="bg-primary text-primary-foreground hover:bg-primary font-medium border-none">
                           {study.industry}

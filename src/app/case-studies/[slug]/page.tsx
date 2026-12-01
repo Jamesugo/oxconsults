@@ -61,6 +61,11 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             <Badge variant="outline" className="text-muted-foreground border-border">
               {study.region}
             </Badge>
+            {study.date && (
+              <Badge variant="outline" className="text-muted-foreground border-border">
+                {study.date}
+              </Badge>
+            )}
           </div>
 
           <h1 className="heading-section text-3xl md:text-4xl lg:text-5xl mb-6">
@@ -182,6 +187,11 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
+                      {other.date && (
+                        <span className="absolute top-3 right-3 z-20 bg-background/90 text-foreground backdrop-blur-sm text-[11px] font-medium px-2 py-0.5 rounded border border-border/60 shadow-sm">
+                          {other.date}
+                        </span>
+                      )}
                     </div>
                     <CardContent className="p-6">
                       <Badge className="bg-primary/10 text-primary border-none mb-3 text-xs">
